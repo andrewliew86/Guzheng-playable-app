@@ -2,6 +2,10 @@
 
 A mobile-friendly, playable 21-string guzheng built with plain HTML, CSS, and JavaScript. It includes a synthesized plucked-string sound, keyboard controls, beginner exercises, and guided playback for songs including the traditional Chinese folk song **茉莉花 (Jasmine Flower / Mo Li Hua)**.
 
+## Live app
+
+Play it here: [https://andrewliew86.github.io/Guzheng-playable-app/](https://andrewliew86.github.io/Guzheng-playable-app/)
+
 ## Run locally
 
 Open `index.html` in a modern browser. Sound starts after the first tap or click, as required by mobile browsers.
