@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2c1a0e">
+  <meta name="description" content="A mobile-friendly, playable 21-string guzheng with guided exercises and songs.">
+  <title>古筝 · Guzheng Practice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">21-string Chinese zither</p>
+      <h1><span lang="zh-Hans">古筝</span> <span>Guzheng Practice</span></h1>
+    </div>
+    <button class="sound-start" id="sound-start" type="button">Enable sound</button>
+  </header>
+
+  <main>
+    <nav class="tabs" aria-label="App sections" role="tablist">
+      <button class="tab active" id="tab-play" type="button" role="tab" aria-selected="true" aria-controls="panel-play" data-panel="play">Play</button>
+      <button class="tab" id="tab-practice" type="button" role="tab" aria-selected="false" aria-controls="panel-practice" data-panel="practice">Practice</button>
+      <button class="tab" id="tab-guide" type="button" role="tab" aria-selected="false" aria-controls="panel-guide" data-panel="guide">Guide</button>
+    </nav>
+
+    <section class="panel active" id="panel-play" role="tabpanel" aria-labelledby="tab-play">
+      <div class="play-heading">
+        <div>
+          <p class="section-kicker">Tap, click, or use your keyboard</p>
+          <h2>Play the strings</h2>
+        </div>
+        <p class="now-playing" id="status" aria-live="polite">Ready when you are</p>
+      </div>
+
+      <div class="instrument-wrap">
+        <div class="soundboard" id="soundboard" aria-label="Playable 21-string guzheng">
+          <div class="strings" id="strings"></div>
+        </div>
+      </div>
+
+      <div class="controls" aria-label="Sound controls">
+        <fieldset class="control-group">
+          <legend>Octave</legend>
+          <div class="segmented" id="octave-controls">
+            <button type="button" data-octave="-1">Low</button>
+            <button class="active" type="button" data-octave="0">Mid</button>
+            <button type="button" data-octave="1">High</button>
+          </div>
+        </fieldset>
+
+        <label class="range-control" for="vol-slider">
+          <span>Volume</span>
+          <input type="range" id="vol-slider" min="0" max="100" value="72">
+        </label>
+
+        <label class="switch-control">
+          <span>Reverb</span>
+          <input id="reverb-toggle" type="checkbox" checked>
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <details class="keyboard-help">
+        <summary>Keyboard shortcuts</summary>
+        <p><kbd>Q–U</kbd> strings 1–7 · <kbd>A–K</kbd> strings 8–15 · <kbd>Z–N</kbd> strings 16–21</p>
+      </details>
+    </section>
+
+    <section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+      <div class="section-heading">
+        <p class="section-kicker">Listen first, then play along</p>
+        <h2>Practice library</h2>
+      </div>
+
+      <div class="exercise-grid" id="exercise-grid"></div>
+
+      <div class="sequence-card">
+        <div class="sequence-head">
+          <div>
+            <p class="section-kicker">Selected exercise</p>
+            <h3 id="sequence-title">Scale Walk</h3>
+          </div>
+          <label class="tempo-control" for="tempo-slider">
+            <span>Tempo</span>
+            <output id="tempo-value">96 bpm</output>
+            <input id="tempo-slider" type="range" min="56" max="150" value="96">
+          </label>
+        </div>
+        <div class="sequence-notes" id="sequence-notes" aria-label="Exercise notes"></div>
+        <div class="playback-row">
+          <button class="primary-button" id="demo-button" type="button">▶ Hear it</button>
+          <p id="practice-status" aria-live="polite">Tap any note to hear it on its own.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+      <div class="section-heading">
+        <p class="section-kicker">A quick start for beginners</p>
+        <h2>Playing guide</h2>
+      </div>
+
+      <div class="guide-grid">
+        <article>
+          <span class="guide-number">01</span>
+          <h3>Tuning</h3>
+          <p>This instrument uses a D-major pentatonic tuning: D, E, F♯, A, B. The pattern repeats across the 21 strings.</p>
+          <div class="scale-demo" id="scale-demo"></div>
+        </article>
+        <article>
+          <span class="guide-number">02</span>
+          <h3>Right hand</h3>
+          <p>Pluck to the right of the bridges. Start with a relaxed hand and a clean, small motion. Traditional players wear picks called <span lang="zh-Hans">义甲</span> (yìjiǎ).</p>
+        </article>
+        <article>
+          <span class="guide-number">03</span>
+          <h3>Left hand</h3>
+          <p>On a real guzheng, press the string to the left of its bridge after plucking. Gentle pressure creates the instrument’s expressive pitch bends and vibrato.</p>
+        </article>
+        <article>
+          <span class="guide-number">04</span>
+          <h3>String numbers</h3>
+          <p>String 1 is the lowest and thickest. String 21 is the highest and thinnest. Most beginner melodies sit comfortably in the middle register.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><span lang="zh-Hans">古筝</span> · Play, listen, learn</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
